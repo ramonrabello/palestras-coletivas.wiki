@@ -51,20 +51,30 @@ Para instalar o Bundler, digite esse comando:
 
 Se você estiver usando a versão El Captain (10.11) do Mac OS X, então terá que instalar o pacote openssl, pois o mesmo foi removido nesta versão. Para isso, digite:
 
-    brew link openssl --force
+    brew link --force openssl
 
 Aproveite para instalar também o pacote eventmachine, caso contrário, o bundle do rails irá falhar. Digite o comando:
 
     gem install eventmachine
 
+Se você estiver usando o El Captain, vai precisar instalar também o qt55 (removido do projeto WebKit nessa versão). Digite os comandos para instalar o qt55
+
+    brew tap homebrew/versions
+    brew install qt55
+    brew link --force qt55
+
+E depois o capybara-webkit:
+
+    gem install capybara-webkit
+    
 ## Inicializando o projeto
 Para que o Bundler possa inicializar o projeto, digite o seguinte comando (dentro da pasta raíz do projeto):
 
     bundle install
 
-Esse processo pode demorá. Então aproveite para tomar aquele café esperto! :)
+Esse processo pode demorar ⌛. Então aproveite para tomar aquele café esperto! ☕ 
 
-## Mockando dados com Rake
+## Gerando dados com Rake
 Digite o comando a seguir para preencher o banco com alguns dados:
 
     rake db:seed
